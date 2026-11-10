@@ -1,8 +1,8 @@
 name: Kunlik Reels (video yaratish va joylash)
 
 on:
-  schedule:
-    - cron: "0 8 * * *" # har kuni 08:00 UTC = 13:00 Toshkent
+  # Jadval to'xtatildi (2026-11-10): bu repodagi bot tokeni eskirgan (401), kunlik darslar endi
+  # Apex_Agent_Gemini reposidagi "Forex maktabi" avtomatidan chiqadi. Qo'lda ishga tushirish qoladi.
   workflow_dispatch:
     inputs:
       reel_index:

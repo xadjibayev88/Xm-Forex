@@ -1,8 +1,8 @@
 name: Telegram kunlik post
 
 on:
-  schedule:
-    - cron: "0 6 * * *" # har kuni 06:00 UTC = 11:00 Toshkent
+  # Jadval to'xtatildi (2026-11-10): bu repodagi bot tokeni eskirgan (401), kunlik darslar endi
+  # Apex_Agent_Gemini reposidagi "Forex maktabi" avtomatidan chiqadi. Qo'lda ishga tushirish qoladi.
   workflow_dispatch:
     inputs:
       post_index:
