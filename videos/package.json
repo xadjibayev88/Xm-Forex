@@ -1,0 +1,23 @@
+{
+  "name": "xm-forex-videos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "postinstall": "mkdir -p public/fonts && for w in 400 500 700; do cp node_modules/@fontsource/roboto/files/roboto-latin-$w-normal.woff2 public/fonts/; done"
+  },
+  "dependencies": {
+    "@fontsource/roboto": "^5.2.6",
+    "@remotion/bundler": "4.0.547",
+    "@remotion/cli": "4.0.547",
+    "@remotion/fonts": "^4.0.547",
+    "@remotion/renderer": "4.0.547",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "typescript": "5.8.3"
+  }
+}
