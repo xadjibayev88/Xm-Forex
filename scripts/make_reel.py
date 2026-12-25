@@ -55,7 +55,7 @@ def background(pal):
     return Image.composite(bottom, top, mask).convert("RGBA")
 
 
-def draw_slide(path, pal, big, small=None, num=None, footer=None, brand="Apex Trader UZ", big_size=96):
+def draw_slide(path, pal, big, small=None, num=None, footer=None, brand="Apexory", big_size=96):
     img = background(pal)
     if num is not None:
         layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -130,7 +130,7 @@ def main():
         scenes.append((str(p), 4.0))
     p = work / "cta.png"
     draw_slide(str(p), PALETTES[0], "Har kuni bitta foydali dars",
-               "Telegram: @Apex_Trader_Uz\nHavola bio'da",
+               "Telegram: @Apexory_AI\nHavola bio'da",
                footer=f"{RISK} {DISCLOSURE}")
     scenes.append((str(p), 5.5))
 
@@ -152,7 +152,7 @@ def main():
 
     points = "\n".join(f"{i}. {t}" for i, (t, _) in enumerate(reel["points"], 1))
     caption = (f"{reel['hook']}\n\n{points}\n\n"
-               f"Har kuni bitta dars: Telegram @Apex_Trader_Uz (havola bio'da).\n\n"
+               f"Har kuni bitta dars: Telegram @Apexory_AI (havola bio'da).\n\n"
                f"{RISK} {DISCLOSURE}\n\n{HASHTAGS}")
     out_caption.write_text(caption, encoding="utf-8")
     print(f"Reel #{idx} ({reel['id']}): {out_video} ({out_video.stat().st_size // 1024} KB)")

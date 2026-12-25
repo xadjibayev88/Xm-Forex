@@ -6,6 +6,7 @@ on:
     paths:
       - "site/**"
       - "scripts/build_site.py"
+      - "config.json"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

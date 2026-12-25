@@ -1,9 +1,9 @@
-# ApexTrader_Uz
+# Apexory
 
 Oltin (XAU/USD) va kriptovalyuta bozori bo'yicha kunlik tahlillar, grafiklar va moliyaviy yangiliklar. O'zbek tilida.
 
-**Telegram kanal:** [t.me/Apex_Trader_Uz](https://t.me/Apex_Trader_Uz)
-**Aloqa:** [@ApexTrader_Uz](https://t.me/ApexTrader_Uz)
+**Telegram kanal:** [t.me/Apexory_AI](https://t.me/Apexory_AI)
+**Bot va ilova:** [@Apexory_bot](https://t.me/Apexory_bot)
 
 ## Kanalda nima bor
 
@@ -18,7 +18,7 @@ Forex va kripto bilan qiziqadigan, tahlilni o'zbek tilida o'qishni xohlaydigan t
 
 ## Obuna bo'lish
 
-1. Telegram'da [t.me/Apex_Trader_Uz](https://t.me/Apex_Trader_Uz) havolasini oching
+1. Telegram'da [t.me/Apexory_AI](https://t.me/Apexory_AI) havolasini oching
 2. **Join** tugmasini bosing
 
 Sayt: https://xadjibayev88.github.io/Xm-Forex/
