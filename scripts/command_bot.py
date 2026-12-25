@@ -8,6 +8,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -18,14 +19,23 @@ def api(method, token=None, **params):
     token = token or os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     data = urllib.parse.urlencode({k: v for k, v in params.items() if v is not None}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{token}/{method}", data=data)
-    try:
-        with urllib.request.urlopen(req, timeout=40) as r:
-            return json.loads(r.read().decode())
-    except urllib.error.HTTPError as e:
+    # Tarmoq uzilishi ("Connection reset by peer") ishni yiqitmasin: o'qish so'rovlari 3 marta uriniladi.
+    # Xabar yuborish qayta urinilmaydi — aks holda javob ikki marta borishi mumkin.
+    tries = 1 if method.startswith("send") else 3
+    for n in range(tries):
         try:
-            return json.loads(e.read().decode())
-        except Exception:
-            return {"ok": False, "error_code": e.code, "description": "HTTP xato"}
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            try:
+                return json.loads(e.read().decode())
+            except Exception:
+                return {"ok": False, "error_code": e.code, "description": "HTTP xato"}
+        except (OSError, ValueError) as e:  # URLError, ConnectionReset, timeout, buzuq javob
+            print(f"{method}: tarmoq xatosi ({type(e).__name__}), urinish {n + 1}/{tries}")
+            if n + 1 < tries:
+                time.sleep(3 * (n + 1))
+    return {"ok": False, "description": "tarmoq xatosi"}
 
 
 def load_cfg():
